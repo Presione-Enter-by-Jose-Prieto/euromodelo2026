@@ -1,0 +1,106 @@
+<header
+    id="header"
+    data-scrolled="false"
+    class="fixed inset-x-0 top-0 z-50
+    border-b border-transparent
+    bg-transparent
+    backdrop-blur-[0px]"
+>
+    <div
+        class="relative z-50
+      mx-auto
+      flex
+      max-w-7xl
+      items-center
+      justify-between
+      px-10
+      py-5"
+    >
+        <!-- Logo -->
+
+        <a href="/" class="group flex items-center gap-3">
+            <h1 class="text-[#F4E4C9] text-3xl md:text-3xl font-lux">Euromodelo <span class="text-[#D4AF37]">Co</span><span class="text-[#4A90E2]">lom</span><span class="text-[#E74C3C]">bia</span></h1>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav>
+            <ul class="flex items-center gap-6">
+                <li><a href="/" class="text-[#F4E4C9] hover:text-[#D4AF37] transition-colors">Inicio</a></li>
+                <li><a href="/about" class="text-[#F4E4C9] hover:text-[#D4AF37] transition-colors">Sobre Nosotros</a></li>
+                <li><a href="/contact" class="text-[#F4E4C9] hover:text-[#D4AF37] transition-colors">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<script>
+    const header = document.getElementById("header");
+
+    const onScroll = () => {
+        const isScrolled = window.scrollY > 5;
+
+        header?.setAttribute("data-scrolled", isScrolled.toString());
+    };
+
+    onScroll();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+
+<style>
+    header {
+        isolation: isolate;
+        transform: translateZ(0);
+        will-change: background-color, backdrop-filter, border-color;
+        transition:
+            background-color 500ms ease-out,
+            backdrop-filter 500ms ease-out,
+            border-color 500ms ease-out;
+    }
+
+    /* Estado scroll */
+
+    header[data-scrolled="true"] {
+        background: rgba(10, 10, 10, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Glow cinematic */
+
+    header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 500ms ease;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.04),
+            transparent
+        );
+    }
+
+    header[data-scrolled="true"]::before {
+        opacity: 1;
+    }
+
+    /* Fix Safari/Chrome */
+
+    @supports (-webkit-backdrop-filter: blur(1px)) {
+        header {
+            -webkit-transform: translateZ(0);
+        }
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+        .px-10 {
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+    }
+</style>

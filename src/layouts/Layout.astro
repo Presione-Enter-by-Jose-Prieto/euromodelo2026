@@ -6,17 +6,22 @@ interface Props {
 }
 
 const { title = 'EuroModelo Joven 2026 | Fecha, sedes y registro' } = Astro.props;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/png" href="/logo.png" />
+		<meta name="viewport" content="width=device-width" />		
+		<link rel="icon" type="image/x-icon" href="/logo.ico" />
+		<meta name="description" content="EuroModelo Joven 2026 | Fecha, sedes y registro" />
 		<title>{title}</title>
 	</head>
-	<body class="m-0 p-0 bg-black">
+	<body class="m-0 p-0 bg-[#0A1024] font-lux">
+		<Header />
 		<slot />
+		<Footer />
 	</body>
 </html>
